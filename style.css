@@ -1,0 +1,95 @@
+/* Global Reset and Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fcf9f5;
+    color: #2c221e;
+    line-height: 1.6;
+    padding: 2rem 1rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Restaurant Header */
+h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #b3541e; /* Terracotta tone */
+    margin-bottom: 2.5rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-bottom: 3px solid #e6b800; /* Warm gold accent */
+    padding-bottom: 1rem;
+}
+
+/* Category Subheadings */
+h2 {
+    font-size: 1.5rem;
+    color: #4a3b32;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    border-left: 5px solid #b3541e;
+    padding-left: 0.75rem;
+}
+
+/* Menu Lists & Items */
+ul {
+    list-style: none;
+    margin-bottom: 2rem;
+}
+
+li {
+    background: #ffffff;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid #f0e6dc;
+}
+
+li:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Item Titles and Descriptions */
+li strong {
+    font-size: 1.15rem;
+    color: #b3541e;
+    display: block;
+    margin-bottom: 0.35rem;
+}
+
+li p {
+    color: #66554b;
+    font-size: 0.95rem;
+}
+
+/* Contact / Reservation Link Container */
+body > p:last-of-type {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e6dcd0;
+}
+
+a {
+    display: inline-block;
+    background-color: #b3541e;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+a:hover {
+    background-color: #8c3f15;
+}
