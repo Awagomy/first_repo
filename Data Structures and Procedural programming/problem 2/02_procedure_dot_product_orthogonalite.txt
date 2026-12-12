@@ -1,0 +1,31 @@
+ALGORITHM check_orthogonal_procedure
+VAR
+    n, dim, pair_idx, k : INTEGER;
+    v1, v2 : ARRAY OF FLOAT;
+    ps : FLOAT;
+BEGIN
+    Read(n);   // Number of vector pairs
+    Read(dim); // Dimension (length) of each vector
+
+    // Outer loop iterates through n pairs of vectors
+    FOR pair_idx := 1 TO n DO
+        // Read first vector v1
+        FOR k := 0 TO dim - 1 DO
+            Read(v1[k]);
+        END_FOR
+
+        // Read second vector v2
+        FOR k := 0 TO dim - 1 DO
+            Read(v2[k]);
+        END_FOR
+
+        // Call procedure (inside dot_product, a loop computes ps)
+        dot_product(v1, v2, dim, ps);
+
+        IF ps = 0 THEN
+            Write("Pair ", pair_idx, " vectors are orthogonal.");
+        ELSE
+            Write("Pair ", pair_idx, " vectors are NOT orthogonal.");
+        END_IF
+    END_FOR
+END
