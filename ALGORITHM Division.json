@@ -1,0 +1,17 @@
+ALGORITHM Division
+VAR
+    num1: entier
+    num2: entier
+    division: reel
+
+BEGIN
+    ECRIRE("Veuillez saisir vos deux nombres")
+    LIRE(num1)
+    LIRE(num2)
+ SI num2 != 0 ALORS
+        division = num1 / num2
+        ECRIRE("Le résultat de la division est:", division)
+    SINON
+        ECRIRE("Division impossible par zéro")
+    FINSI
+END

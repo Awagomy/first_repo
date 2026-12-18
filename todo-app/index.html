@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — To-Do App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>TaskFlow</h1>
+    <p class="subtitle">Simple To-Do tracker saved locally in your browser.</p>
+
+    <form id="todo-form">
+      <input
+        id="todo-input"
+        type="text"
+        placeholder="Add a new task..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit">Add</button>
+    </form>
+
+    <div class="toolbar">
+      <span id="count">0 items left</span>
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button type="button" data-filter="all" class="active">All</button>
+        <button type="button" data-filter="active">Active</button>
+        <button type="button" data-filter="completed">Completed</button>
+      </div>
+    </div>
+
+    <ul id="todo-list"></ul>
+
+    <div class="footer-actions">
+      <button type="button" id="clear-completed" class="clear-btn">Clear completed</button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
