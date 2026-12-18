@@ -1,0 +1,41 @@
+ALGORITHM sum_distinct_elements
+VAR
+    set1 : ARRAY OF INTEGER := [3, 1, 7, 9];
+    set2 : ARRAY OF INTEGER := [2, 4, 1, 9, 3];
+    i, j, sum : INTEGER;
+    is_present : BOOLEAN;
+BEGIN
+    sum := 0;
+
+    // Step 1: Check elements of set1 not present in set2
+    FOR i := 0 TO set1.length - 1 DO
+        is_present := FALSE;
+        FOR j := 0 TO set2.length - 1 DO
+            IF set1[i] = set2[j] THEN
+                is_present := TRUE;
+                BREAK;
+            END_IF
+        END_FOR
+
+        IF NOT is_present THEN
+            sum := sum + set1[i];
+        END_IF
+    END_FOR
+
+    // Step 2: Check elements of set2 not present in set1
+    FOR i := 0 TO set2.length - 1 DO
+        is_present := FALSE;
+        FOR j := 0 TO set1.length - 1 DO
+            IF set2[i] = set1[j] THEN
+                is_present := TRUE;
+                BREAK;
+            END_IF
+        END_FOR
+
+        IF NOT is_present THEN
+            sum := sum + set2[i];
+        END_IF
+    END_FOR
+
+    Write("Sum of distinct elements: ", sum);
+END

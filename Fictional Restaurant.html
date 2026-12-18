@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Teranga Bistro | Modern Fusion Cuisine</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-accent: #c85a32;
+      --primary-hover: #a84724;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      scroll-behavior: smooth;
+    }
+    .navbar-brand {
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--primary-accent) !important;
+    }
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                  url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      min-height: 85vh;
+      color: #fff;
+    }
+    .btn-custom {
+      background-color: var(--primary-accent);
+      border-color: var(--primary-accent);
+      color: #fff;
+    }
+    .btn-custom:hover {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #fff;
+    }
+    .menu-card img {
+      height: 220px;
+      object-fit: cover;
+    }
+    .price-badge {
+      background-color: var(--primary-accent);
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Header Section -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fs-4" href="#">LA TERANGA BISTRO</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#restaurantNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="restaurantNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. Hero Section -->
+  <header id="home" class="hero-section d-flex align-items-center text-center">
+    <div class="container">
+      <h1 class="display-3 fw-bold mb-3">Authentic Flavors, Modern Craft</h1>
+      <p class="lead mb-4">Experience wood-fired dishes crafted daily from locally sourced seasonal ingredients.</p>
+      <a href="#menu" class="btn btn-custom btn-lg px-4 py-2">Explore Our Menu</a>
+    </div>
+  </header>
+
+  <!-- 3. Menu Section (Grid Layout) -->
+  <section id="menu" class="py-5 bg-light">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold">Signature Menu</h2>
+        <p class="text-muted">Chef-curated favorites prepared fresh to order</p>
+      </div>
+      <div class="row g-4">
+        <!-- Menu Item 1 -->
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm menu-card border-0">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Smoked Herb Lamb Chops">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="card-title mb-0 fw-bold">Smoked Herb Lamb Chops</h5>
+                <span class="badge price-badge">$28.00</span>
+              </div>
+              <p class="card-text text-muted">Char-grilled rack of lamb marinated in rosemary and garlic, served with roasted root vegetables.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Menu Item 2 -->
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm menu-card border-0">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Artisan Truffle Flatbread">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="card-title mb-0 fw-bold">Artisan Truffle Flatbread</h5>
+                <span class="badge price-badge">$19.50</span>
+              </div>
+              <p class="card-text text-muted">Wood-fired sourdough crust topped with wild mushrooms, aged mozzarella, and black truffle oil.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Menu Item 3 -->
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm menu-card border-0">
+            <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80" class="card-img-top" alt="Pan-Seared Saffron Salmon">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="card-title mb-0 fw-bold">Pan-Seared Saffron Salmon</h5>
+                <span class="badge price-badge">$26.00</span>
+              </div>
+              <p class="card-text text-muted">Crispy-skin Atlantic salmon over lemon-saffron risotto with charred asparagus spears.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. About Us Section (Two-Column Grid) -->
+  <section id="about" class="py-5">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-md-6">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Restaurant Interior" class="img-fluid rounded shadow">
+        </div>
+        <div class="col-md-6">
+          <h2 class="fw-bold mb-3">Our Story</h2>
+          <p class="lead text-muted">Founded with a passion for warm hospitality and bold culinary traditions.</p>
+          <p>At La Teranga Bistro, we believe every meal should feel like a celebration. Our kitchen blends coastal spice traditions with contemporary cooking techniques, working directly with regional farmers and fishermen to bring the freshest ingredients straight to your table.</p>
+          <a href="#contact" class="btn btn-outline-dark mt-2">Reserve a Table</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Contact Section -->
+  <section id="contact" class="py-5 bg-light">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+          <div class="card border-0 shadow-sm p-4">
+            <h2 class="fw-bold text-center mb-4">Contact & Reservations</h2>
+            <form>
+              <div class="mb-3">
+                <label for="restName" class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="restName" placeholder="Enter your name" required>
+              </div>
+              <div class="mb-3">
+                <label for="restEmail" class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="restEmail" placeholder="name@example.com" required>
+              </div>
+              <div class="mb-3">
+                <label for="restMessage" class="form-label">Message or Reservation Request</label>
+                <textarea class="form-control" id="restMessage" rows="4" placeholder="Let us know how we can help..." required></textarea>
+              </div>
+              <div class="d-grid">
+                <button type="submit" class="btn btn-custom btn-lg">Send Message</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Footer -->
+  <footer class="bg-dark text-white py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+      <p class="mb-2 mb-md-0">&copy; 2026 La Teranga Bistro. All rights reserved.</p>
+      <div>
+        <a href="#" class="text-white me-3 fs-5"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="text-white me-3 fs-5"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="text-white fs-5"><i class="bi bi-twitter-x"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

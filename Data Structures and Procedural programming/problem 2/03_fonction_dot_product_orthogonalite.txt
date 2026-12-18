@@ -1,0 +1,28 @@
+ALGORITHM check_orthogonal_function
+VAR
+    n, dim, pair_idx, k : INTEGER;
+    v1, v2 : ARRAY OF FLOAT;
+    ps : FLOAT;
+BEGIN
+    Read(n);
+    Read(dim);
+
+    FOR pair_idx := 1 TO n DO
+        FOR k := 0 TO dim - 1 DO
+            Read(v1[k]);
+        END_FOR
+
+        FOR k := 0 TO dim - 1 DO
+            Read(v2[k]);
+        END_FOR
+
+        // Call function and store returned dot product in ps
+        ps := dot_product(v1, v2, dim);
+
+        IF ps = 0 THEN
+            Write("Pair ", pair_idx, " vectors are orthogonal.");
+        ELSE
+            Write("Pair ", pair_idx, " vectors are NOT orthogonal.");
+        END_IF
+    END_FOR
+END
