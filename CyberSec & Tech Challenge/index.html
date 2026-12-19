@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberPulse Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="quiz-app">
+    <header class="quiz-header">
+      <span class="badge">Cybersécurité &amp; Tech</span>
+      <h1>CyberPulse Quiz</h1>
+      <p class="subtitle">
+        Teste tes réflexes en cybersécurité et tes bases en tech, une question à la fois.
+      </p>
+      <div class="meta-bar">
+        <span id="progress-text">Question 1 / 6</span>
+        <span id="score-text">Score : 0</span>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+    </header>
+
+    <section id="quiz-card" class="quiz-card" aria-live="polite">
+      <h2 id="question-text">Chargement de la question...</h2>
+      <div id="options-container" class="options-grid" role="group" aria-label="Choix de réponses"></div>
+      <p id="feedback-box" class="feedback hidden"></p>
+    </section>
+
+    <footer class="quiz-actions">
+      <button type="button" id="next-btn" class="btn-primary" disabled>Question suivante</button>
+    </footer>
+
+    <section id="result-card" class="result-card hidden">
+      <h2>Résultat final</h2>
+      <p id="final-score" class="final-score"></p>
+      <p id="final-message" class="final-message"></p>
+      <button type="button" id="restart-btn" class="btn-primary">Recommencer</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
