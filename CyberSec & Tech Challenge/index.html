@@ -16,7 +16,9 @@
       </p>
       <div class="meta-bar">
         <span id="progress-text">Question 1 / 6</span>
+        <span id="timer-text">Temps : 20s</span>
         <span id="score-text">Score : 0</span>
+        <span id="best-score-text">Record : 0 / 6</span>
       </div>
       <div class="progress-track" aria-hidden="true">
         <div id="progress-bar" class="progress-fill"></div>
@@ -30,15 +32,9 @@
     </section>
 
     <footer class="quiz-actions">
+      <button type="button" id="shuffle-btn" class="btn-secondary">Mélanger &amp; relancer</button>
       <button type="button" id="next-btn" class="btn-primary" disabled>Question suivante</button>
     </footer>
-
-    <section id="result-card" class="result-card hidden">
-      <h2>Résultat final</h2>
-      <p id="final-score" class="final-score"></p>
-      <p id="final-message" class="final-message"></p>
-      <button type="button" id="restart-btn" class="btn-primary">Recommencer</button>
-    </section>
 
     <section id="result-card" class="result-card hidden">
       <h2>Résultat final</h2>
@@ -47,7 +43,6 @@
       <ul id="review-list" class="review-list"></ul>
       <button type="button" id="restart-btn" class="btn-primary">Recommencer</button>
     </section>
-
   </main>
 
   <script src="app.js"></script>
