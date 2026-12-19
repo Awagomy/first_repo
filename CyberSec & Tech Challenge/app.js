@@ -93,7 +93,15 @@ const quizActions = document.querySelector(".quiz-actions");
 const resultCard = document.getElementById("result-card");
 const finalScore = document.getElementById("final-score");
 const finalMessage = document.getElementById("final-message");
+const reviewList = document.getElementById("review-list");
 const restartBtn = document.getElementById("restart-btn");
+
+function calculateScore() {
+  return quizState.responses.reduce(
+    (total, entry) => total + (entry.isCorrect ? 1 : 0),
+    0
+  );
+}
 
 function updateHeader() {
   const total = quizQuestions.length;
@@ -111,9 +119,6 @@ function handleOptionClick(selectedIndex, buttons) {
 
   quizState.selectedIndex = selectedIndex;
   quizState.answered = true;
-  if (isCorrect) {
-    quizState.score += 1;
-  }
 
   quizState.responses.push({
     questionId: currentQuestion.id,
@@ -121,6 +126,8 @@ function handleOptionClick(selectedIndex, buttons) {
     correctIndex: currentQuestion.correctIndex,
     isCorrect
   });
+
+  quizState.score = calculateScore();
 
   buttons.forEach((btn, idx) => {
     btn.disabled = true;
@@ -132,10 +139,12 @@ function handleOptionClick(selectedIndex, buttons) {
   });
 
   scoreText.textContent = `Score : ${quizState.score}`;
+
+  feedbackBox.classList.remove("hidden", "ok", "err");
+  feedbackBox.classList.add(isCorrect ? "ok" : "err");
   feedbackBox.textContent = isCorrect
-    ? `Bonne réponse ! ${currentQuestion.explanation}`
-    : `Mauvaise réponse. ${currentQuestion.explanation}`;
-  feedbackBox.classList.remove("hidden");
+    ? `Correct — ${currentQuestion.explanation}`
+    : `Incorrect — ${currentQuestion.explanation}`;
 
   nextBtn.disabled = false;
   nextBtn.textContent =
@@ -154,6 +163,7 @@ function renderQuestion() {
   optionsContainer.innerHTML = "";
   feedbackBox.textContent = "";
   feedbackBox.classList.add("hidden");
+  feedbackBox.classList.remove("ok", "err");
 
   nextBtn.disabled = true;
   nextBtn.textContent = "Question suivante";
@@ -169,23 +179,57 @@ function renderQuestion() {
   });
 }
 
+function renderReviewList() {
+  if (!reviewList) return;
+  reviewList.innerHTML = "";
+
+  quizQuestions.forEach((q, idx) => {
+    const entry = quizState.responses[idx];
+    const userAnswer =
+      entry && entry.selectedIndex !== null ? q.options[entry.selectedIndex] : "Aucune";
+    const correctAnswer = q.options[q.correctIndex];
+    const isCorrect = Boolean(entry && entry.isCorrect);
+
+    const li = document.createElement("li");
+    li.className = `review-item ${isCorrect ? "ok" : "err"}`;
+
+    const status = document.createElement("div");
+    status.className = "review-status";
+    status.textContent = `Q${idx + 1} — ${isCorrect ? "Correct" : "Incorrect"}`;
+
+    const detail = document.createElement("div");
+    detail.textContent = isCorrect
+      ? `Ta réponse : ${userAnswer}`
+      : `Ta réponse : ${userAnswer} | Bonne réponse : ${correctAnswer}`;
+
+    li.append(status, detail);
+    reviewList.appendChild(li);
+  });
+}
+
 function showResults() {
   quizCard.classList.add("hidden");
   quizActions.classList.add("hidden");
   resultCard.classList.remove("hidden");
 
   const total = quizQuestions.length;
+  const score = calculateScore();
+  const percentage = Math.round((score / total) * 100);
+
+  quizState.score = score;
   progressText.textContent = `Terminé (${total} / ${total})`;
   progressBar.style.width = "100%";
 
-  finalScore.textContent = `${quizState.score} / ${total}`;
-  if (quizState.score === total) {
+  finalScore.textContent = `${score} / ${total} (${percentage}%)`;
+  if (score === total) {
     finalMessage.textContent = "Sans faute ! Réflexes d'analyste SOC confirmés.";
-  } else if (quizState.score >= Math.ceil(total * 0.6)) {
+  } else if (score >= Math.ceil(total * 0.6)) {
     finalMessage.textContent = "Très bon niveau. Encore quelques détails à affiner.";
   } else {
     finalMessage.textContent = "Bon début ! Relis les explications et réessaie.";
   }
+
+  renderReviewList();
 }
 
 function restartQuiz() {
@@ -195,6 +239,7 @@ function restartQuiz() {
   quizState.answered = false;
   quizState.responses = [];
 
+  if (reviewList) reviewList.innerHTML = "";
   resultCard.classList.add("hidden");
   quizCard.classList.remove("hidden");
   quizActions.classList.remove("hidden");
