@@ -179,3 +179,46 @@ h1 {
 .hidden {
   display: none;
 }
+
+.feedback.ok {
+  border-color: var(--ok);
+  background: rgba(52, 211, 153, 0.14);
+  color: #a7f3d0;
+}
+
+.feedback.err {
+  border-color: var(--err);
+  background: rgba(251, 113, 133, 0.14);
+  color: #fecdd3;
+}
+
+.review-list {
+  list-style: none;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.review-item {
+  padding: 0.8rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.review-item.ok {
+  border-color: rgba(52, 211, 153, 0.55);
+}
+
+.review-item.err {
+  border-color: rgba(251, 113, 133, 0.55);
+}
+
+.review-status {
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
