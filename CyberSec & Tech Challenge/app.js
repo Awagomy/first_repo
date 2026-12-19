@@ -1,4 +1,4 @@
-const quizQuestions = [
+const baseQuestions = [
   {
     id: 1,
     question: "Quel est l'objectif principal d'une attaque de phishing ?",
@@ -73,21 +73,32 @@ const quizQuestions = [
   }
 ];
 
+const QUESTION_TIME_SECONDS = 20;
+const BEST_SCORE_KEY = "cyberpulse_best_score_v1";
+
+let activeQuestions = [...baseQuestions];
+let timerId = null;
+
 const quizState = {
   currentIndex: 0,
   score: 0,
+  bestScore: Number(localStorage.getItem(BEST_SCORE_KEY) || "0"),
+  timeLeft: QUESTION_TIME_SECONDS,
   selectedIndex: null,
   answered: false,
   responses: []
 };
 
 const progressText = document.getElementById("progress-text");
+const timerText = document.getElementById("timer-text");
 const scoreText = document.getElementById("score-text");
+const bestScoreText = document.getElementById("best-score-text");
 const progressBar = document.getElementById("progress-bar");
 const quizCard = document.getElementById("quiz-card");
 const questionText = document.getElementById("question-text");
 const optionsContainer = document.getElementById("options-container");
 const feedbackBox = document.getElementById("feedback-box");
+const shuffleBtn = document.getElementById("shuffle-btn");
 const nextBtn = document.getElementById("next-btn");
 const quizActions = document.querySelector(".quiz-actions");
 const resultCard = document.getElementById("result-card");
@@ -95,6 +106,22 @@ const finalScore = document.getElementById("final-score");
 const finalMessage = document.getElementById("final-message");
 const reviewList = document.getElementById("review-list");
 const restartBtn = document.getElementById("restart-btn");
+
+function shuffleArray(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function stopTimer() {
+  if (timerId !== null) {
+    clearInterval(timerId);
+    timerId = null;
+  }
+}
 
 function calculateScore() {
   return quizState.responses.reduce(
@@ -104,18 +131,20 @@ function calculateScore() {
 }
 
 function updateHeader() {
-  const total = quizQuestions.length;
+  const total = activeQuestions.length;
   const currentNum = Math.min(quizState.currentIndex + 1, total);
   progressText.textContent = `Question ${currentNum} / ${total}`;
+  timerText.textContent = `Temps : ${quizState.timeLeft}s`;
   scoreText.textContent = `Score : ${quizState.score}`;
+  bestScoreText.textContent = `Record : ${quizState.bestScore} / ${total}`;
   progressBar.style.width = `${(currentNum / total) * 100}%`;
 }
 
-function handleOptionClick(selectedIndex, buttons) {
-  if (quizState.answered) return;
+function lockQuestionAndShowFeedback(selectedIndex, buttons, timedOut = false) {
+  stopTimer();
 
-  const currentQuestion = quizQuestions[quizState.currentIndex];
-  const isCorrect = selectedIndex === currentQuestion.correctIndex;
+  const currentQuestion = activeQuestions[quizState.currentIndex];
+  const isCorrect = !timedOut && selectedIndex === currentQuestion.correctIndex;
 
   quizState.selectedIndex = selectedIndex;
   quizState.answered = true;
@@ -124,7 +153,8 @@ function handleOptionClick(selectedIndex, buttons) {
     questionId: currentQuestion.id,
     selectedIndex,
     correctIndex: currentQuestion.correctIndex,
-    isCorrect
+    isCorrect,
+    timedOut
   });
 
   quizState.score = calculateScore();
@@ -142,19 +172,38 @@ function handleOptionClick(selectedIndex, buttons) {
 
   feedbackBox.classList.remove("hidden", "ok", "err");
   feedbackBox.classList.add(isCorrect ? "ok" : "err");
-  feedbackBox.textContent = isCorrect
-    ? `Correct — ${currentQuestion.explanation}`
-    : `Incorrect — ${currentQuestion.explanation}`;
+  if (timedOut) {
+    feedbackBox.textContent = `Temps écoulé — ${currentQuestion.explanation}`;
+  } else {
+    feedbackBox.textContent = isCorrect
+      ? `Correct — ${currentQuestion.explanation}`
+      : `Incorrect — ${currentQuestion.explanation}`;
+  }
 
   nextBtn.disabled = false;
   nextBtn.textContent =
-    quizState.currentIndex === quizQuestions.length - 1
+    quizState.currentIndex === activeQuestions.length - 1
       ? "Voir le résultat"
       : "Question suivante";
 }
 
+function startTimer(buttons) {
+  stopTimer();
+  quizState.timeLeft = QUESTION_TIME_SECONDS;
+  timerText.textContent = `Temps : ${quizState.timeLeft}s`;
+
+  timerId = setInterval(() => {
+    quizState.timeLeft -= 1;
+    timerText.textContent = `Temps : ${quizState.timeLeft}s`;
+
+    if (quizState.timeLeft <= 0) {
+      lockQuestionAndShowFeedback(null, buttons, true);
+    }
+  }, 1000);
+}
+
 function renderQuestion() {
-  const currentQuestion = quizQuestions[quizState.currentIndex];
+  const currentQuestion = activeQuestions[quizState.currentIndex];
   quizState.selectedIndex = null;
   quizState.answered = false;
 
@@ -173,20 +222,29 @@ function renderQuestion() {
     btn.type = "button";
     btn.className = "option-btn";
     btn.textContent = optionText;
-    btn.addEventListener("click", () => handleOptionClick(index, buttons));
+    btn.addEventListener("click", () => {
+      if (quizState.answered) return;
+      lockQuestionAndShowFeedback(index, buttons, false);
+    });
     optionsContainer.appendChild(btn);
     return btn;
   });
+
+  startTimer(buttons);
 }
 
 function renderReviewList() {
   if (!reviewList) return;
   reviewList.innerHTML = "";
 
-  quizQuestions.forEach((q, idx) => {
+  activeQuestions.forEach((q, idx) => {
     const entry = quizState.responses[idx];
-    const userAnswer =
-      entry && entry.selectedIndex !== null ? q.options[entry.selectedIndex] : "Aucune";
+    const timedOut = Boolean(entry && entry.timedOut);
+    const userAnswer = timedOut
+      ? "Temps écoulé"
+      : entry && entry.selectedIndex !== null
+        ? q.options[entry.selectedIndex]
+        : "Aucune";
     const correctAnswer = q.options[q.correctIndex];
     const isCorrect = Boolean(entry && entry.isCorrect);
 
@@ -208,16 +266,23 @@ function renderReviewList() {
 }
 
 function showResults() {
+  stopTimer();
   quizCard.classList.add("hidden");
   quizActions.classList.add("hidden");
   resultCard.classList.remove("hidden");
 
-  const total = quizQuestions.length;
+  const total = activeQuestions.length;
   const score = calculateScore();
   const percentage = Math.round((score / total) * 100);
 
   quizState.score = score;
+  if (score > quizState.bestScore) {
+    quizState.bestScore = score;
+    localStorage.setItem(BEST_SCORE_KEY, String(score));
+  }
+
   progressText.textContent = `Terminé (${total} / ${total})`;
+  bestScoreText.textContent = `Record : ${quizState.bestScore} / ${total}`;
   progressBar.style.width = "100%";
 
   finalScore.textContent = `${score} / ${total} (${percentage}%)`;
@@ -232,9 +297,13 @@ function showResults() {
   renderReviewList();
 }
 
-function restartQuiz() {
+function restartQuiz(shouldShuffle = false) {
+  stopTimer();
+  activeQuestions = shouldShuffle ? shuffleArray(baseQuestions) : [...baseQuestions];
+
   quizState.currentIndex = 0;
   quizState.score = 0;
+  quizState.timeLeft = QUESTION_TIME_SECONDS;
   quizState.selectedIndex = null;
   quizState.answered = false;
   quizState.responses = [];
@@ -250,7 +319,7 @@ function restartQuiz() {
 nextBtn.addEventListener("click", () => {
   if (!quizState.answered) return;
 
-  if (quizState.currentIndex < quizQuestions.length - 1) {
+  if (quizState.currentIndex < activeQuestions.length - 1) {
     quizState.currentIndex += 1;
     renderQuestion();
   } else {
@@ -258,6 +327,7 @@ nextBtn.addEventListener("click", () => {
   }
 });
 
-restartBtn.addEventListener("click", restartQuiz);
+shuffleBtn.addEventListener("click", () => restartQuiz(true));
+restartBtn.addEventListener("click", () => restartQuiz(false));
 
 renderQuestion();
